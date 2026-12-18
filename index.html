@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100e1b">
+  <meta name="description" content="VICE LIFE — Emilia-Romagna. La tua vita, il tuo open world.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+  <title>VICE LIFE — Emilia-Romagna</title>
+</head>
+<body>
+<div id="app" class="app">
+  <header class="top">
+    <div><div class="logo">VICE LIFE</div><div class="sub">EMILIA-ROMAGNA · OPEN WORLD</div></div>
+    <div class="status">● WORLD ONLINE<br><span>PLAYER 01</span></div>
+  </header>
+  <nav class="toolbar">
+    <button class="primary" id="add">＋ NUOVA MISSIONE</button>
+    <button id="place">⌖ POSIZIONA SULLA MAPPA</button>
+    <button class="filter active" data-filter="all">TUTTE</button>
+    <button class="filter" data-filter="high">PRIORITÀ ALTA</button>
+  </nav>
+  <main class="main">
+    <section class="mapwrap">
+      <div id="map" aria-label="Mappa satellitare Emilia-Romagna"></div>
+      <div class="maptag">◈ EMILIA-ROMAGNA / SATELLITE VIEW</div>
+      <div class="legend"><span class="dot"></span> MISSIONE ATTIVA<br><span class="cyan">⌖</span> CLICCA PER ESPLORARE</div>
+    </section>
+    <aside class="sidebar">
+      <div class="stats">
+        <div class="stat"><strong id="active-count">0</strong><span>MISSIONI ATTIVE</span></div>
+        <div class="stat"><strong id="done-count">0</strong><span>COMPLETATE</span></div>
+      </div>
+      <div class="sidehead"><b>▰ MISSION LOG</b><span id="count-label">0 IN CORSO</span></div>
+      <div class="missionlist" id="mission-list"></div>
+    </aside>
+  </main>
+  <footer class="bottom"><span>VICE LIFE © 2026</span><span>YOUR LIFE. YOUR STORY.</span><span id="coords">MAP READY</span></footer>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <form class="dialog" id="mission-form">
+    <h2 id="modal-title">✦ NUOVA MISSIONE</h2>
+    <div class="field"><label for="name">NOME MISSIONE</label><input id="name" maxlength="70" required placeholder="Es. Weekend a Rimini"></div>
+    <div class="field"><label for="desc">DESCRIZIONE / OBIETTIVO</label><input id="desc" maxlength="150" placeholder="Cosa devi fare?"></div>
+    <div class="field"><label for="category">CATEGORIA</label><select id="category"><option>PERSONALE</option><option>AVVENTURA</option><option>VIAGGIO</option><option>SPORT</option><option>LAVORO</option><option>SOCIALE</option></select></div>
+    <div class="field"><label for="priority">PRIORITÀ</label><select id="priority"><option value="normal">NORMALE</option><option value="high">ALTA</option></select></div>
+    <div class="field"><label for="location">POSIZIONE</label><input id="location" maxlength="100" placeholder="Città o luogo (opzionale)"></div>
+    <p id="location-hint" class="hint">Puoi cliccare sulla mappa per scegliere le coordinate.</p>
+    <div class="actions"><button type="button" id="cancel">ANNULLA</button><button class="primary" type="submit">CREA MISSIONE</button></div>
+  </form>
+</div>
+<div class="toast" id="toast" aria-live="polite"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body></html>
