@@ -3,8 +3,7 @@
 Web app installabile su iPhone, Android e desktop. Mappa satellitare Esri, missioni geolocalizzate, completamento con rimozione dall'interfaccia.
 
 ## Pubblicazione su GitHub Pages
-1. In GitHub apri **Settings → Pages** e scegli **GitHub Actions** come sorgente di pubblicazione.
-2. Ogni push sul branch `main` pubblica automaticamente l'app. Il primo deploy richiede qualche minuto.
+1. Il workflow abilita GitHub Pages e pubblica automaticamente l'app a ogni push sul branch `main`. Il primo deploy richiede qualche minuto.
 3. Apri `https://enneeellea.github.io/vice-life-pwa/` sul telefono.
 4. Android/Chrome: menu ⋮ → **Installa app** / **Aggiungi a schermata Home**.
 5. iPhone/Safari: Condividi → **Aggiungi alla schermata Home**.
